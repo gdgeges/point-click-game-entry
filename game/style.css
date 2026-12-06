@@ -1,0 +1,199 @@
+/* The Lighthouse Keeper's Last Night - page furniture around the canvas. */
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #05080f;
+  color: #dfe6ee;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#wrap {
+  position: relative;
+  width: min(1280px, 100vw);
+  aspect-ratio: 16 / 9;
+  max-height: 100vh;
+  overflow: hidden;
+  background: #0a1220;
+  box-shadow: 0 0 60px rgba(0, 0, 0, 0.8);
+}
+
+#game {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+#cursorLabel {
+  position: absolute;
+  z-index: 6;
+  padding: 3px 10px;
+  border: 1px solid rgba(255, 217, 130, 0.55);
+  border-radius: 3px;
+  background: rgba(5, 10, 18, 0.88);
+  color: #ffd982;
+  font-size: 15px;
+  letter-spacing: 0.02em;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.12s ease;
+  white-space: nowrap;
+}
+
+#cursorLabel.shown { opacity: 1; }
+
+#topbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 14px;
+  background: linear-gradient(rgba(4, 8, 14, 0.85), rgba(4, 8, 14, 0));
+  pointer-events: none;
+}
+
+#gameTitle {
+  font-size: 16px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(223, 230, 238, 0.85);
+}
+
+#topBtns { pointer-events: auto; }
+
+#topBtns button,
+#inv .chip,
+#startCard button,
+#endCard button {
+  font-family: inherit;
+  background: rgba(16, 26, 42, 0.92);
+  color: #dfe6ee;
+  border: 1px solid rgba(201, 180, 137, 0.5);
+  border-radius: 3px;
+  padding: 4px 12px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+#topBtns button:hover,
+#inv .chip:hover,
+#startCard button:hover,
+#endCard button:hover { border-color: #ffd982; color: #ffd982; }
+
+#inv {
+  position: absolute;
+  left: 14px;
+  bottom: 118px;
+  z-index: 5;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 34px;
+}
+
+#inv .chip.held {
+  background: #c79a3b;
+  color: #14100a;
+  border-color: #ffd982;
+  font-weight: bold;
+}
+
+#inv .invEmpty {
+  color: rgba(223, 230, 238, 0.4);
+  font-style: italic;
+  font-size: 14px;
+}
+
+#plate {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 4;
+  min-height: 104px;
+  padding: 14px 26px 16px;
+  background: linear-gradient(rgba(5, 9, 16, 0), rgba(5, 9, 16, 0.94) 30%);
+  cursor: pointer;
+}
+
+#plateWho {
+  color: #ffd982;
+  font-size: 15px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  min-height: 19px;
+}
+
+#plateText {
+  font-size: 21px;
+  line-height: 1.45;
+  max-width: 1020px;
+}
+
+#plate.resting #plateText { color: rgba(223, 230, 238, 0.55); font-style: italic; }
+
+#startCard,
+#endCard {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 18%;
+  background: rgba(4, 8, 14, 0.82);
+}
+
+#startCard[hidden],
+#endCard[hidden] { display: none; }
+
+#startCard h1,
+#endCard h1 {
+  font-size: 34px;
+  font-weight: normal;
+  letter-spacing: 0.06em;
+  color: #ffd982;
+  margin: 0 0 14px;
+}
+
+#startCard p,
+#endCard p {
+  font-size: 19px;
+  line-height: 1.55;
+  margin: 0 0 22px;
+}
+
+#playtestReport {
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  margin: 0;
+  padding: 24px;
+  overflow: auto;
+  background: rgba(4, 8, 14, 0.96);
+  color: #9fd69f;
+  font-size: 13px;
+}
+
+@media (max-width: 760px) {
+  #plateText { font-size: 16px; }
+  #gameTitle { font-size: 12px; }
+  #startCard, #endCard { padding: 24px 8%; }
+  #startCard h1, #endCard h1 { font-size: 24px; }
+}

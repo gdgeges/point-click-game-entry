@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Lighthouse Keeper's Last Night</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<noscript><p style="text-align:center;padding:2em">This game is told in JavaScript and canvas - please enable scripts to spend the night on Gull Rock.</p></noscript>
+<div id="wrap">
+  <canvas id="game" width="1280" height="720"></canvas>
+  <div id="cursorLabel"></div>
+  <div id="topbar">
+    <span id="gameTitle">The Lighthouse Keeper's Last Night</span>
+    <span id="topBtns">
+      <button id="hintBtn" title="Think about what to do next (H)">?</button>
+      <button id="muteBtn" title="Still the weather (M)">Weather: on</button>
+    </span>
+  </div>
+  <div id="inv" aria-label="Inventory"></div>
+  <div id="plate" class="resting">
+    <div id="plateWho"></div>
+    <div id="plateText">The night is waiting. Click somewhere that matters.</div>
+  </div>
+  <div id="startCard">
+    <h1>The Lighthouse Keeper's Last Night</h1>
+    <p>Midnight on Gull Rock. The great lamp is dark, Keeper Tomas is missing,
+    and at dawn his brother's ship makes the harbour straight toward the rocks.
+    You are Wren, the keeper's apprentice. Relight the lamp before dawn.</p>
+    <button id="beginBtn">Begin the night</button>
+  </div>
+  <div id="endCard" hidden>
+    <h1>The light holds.</h1>
+    <p>The Meridian alters course for the harbour mouth, safe. Low on the water,
+    a small boat rows into the beam - Tomas, coming home. The lamp will burn
+    until long past dawn.</p>
+    <button id="againBtn">Play again</button>
+  </div>
+  <pre id="playtestReport" hidden></pre>
+</div>
+<script src="src/state.js"></script>
+<script src="src/text.js"></script>
+<script src="src/story.js"></script>
+<script src="src/paint.js"></script>
+<script src="src/rooms.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/ui.js"></script>
+<script src="src/engine.js"></script>
+<script src="src/shots.js"></script>
+<script src="src/selfcheck.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
